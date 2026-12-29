@@ -36,6 +36,9 @@ pre i { font-style: normal; color: var(--green); }
 
 .rule { font-size: clamp(16px, 2.5vw, 23px); }
 .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; max-width: none !important; }
+.screens a { display: block; color: inherit; text-decoration: none; }
+.screens a:hover img { border-color: var(--yellow); }
+.screens a:hover b { text-decoration: underline; }
 .screens img { display: block; width: 100%; height: auto; border: 2px solid var(--white); image-rendering: pixelated; }
 .screens b { display: block; margin-top: 10px; color: var(--yellow); }
 .screens span { display: block; font-size: 15px; line-height: 1.45; color: var(--grey); }
