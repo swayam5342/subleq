@@ -47,6 +47,7 @@ type cell struct {
 type Program struct {
 	Words  []Word
 	Labels map[string]Word
+	Lines  []int // 1-based source line of each word
 }
 
 // Assemble assembles source text.
@@ -122,7 +123,9 @@ func Assemble(src string) (*Program, error) {
 	}
 
 	words := make([]Word, len(cells))
+	lines := make([]int, len(cells))
 	for i, c := range cells {
+		lines[i] = c.line
 		if c.expr == "" {
 			words[i] = c.val
 			continue
@@ -133,7 +136,7 @@ func Assemble(src string) (*Program, error) {
 		}
 		words[i] = v
 	}
-	return &Program{Words: words, Labels: labels}, nil
+	return &Program{Words: words, Labels: labels, Lines: lines}, nil
 }
 
 // ParseWords reads a plain list of integers (whitespace or comma separated,
