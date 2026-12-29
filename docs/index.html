@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>subleq: a computer with one instruction</title>
+<meta name="description" content="A SUBLEQ computer in Go. It can only subtract and jump, and it still prints text, calls functions and runs games. Includes an assembler, a debugger and a desktop window.">
+<link rel="canonical" href="https://github.swayam.li/subleq/">
+<meta property="og:title" content="subleq: a computer with one instruction">
+<meta property="og:description" content="It can only subtract and jump, and it still prints text, calls functions and runs games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.swayam.li/subleq/">
+<meta property="og:image" content="https://github.swayam.li/subleq/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="./">subleq</a>
+  <nav aria-label="Site">
+    <a href="https://swayam.li/demos/subleq">Demo</a>
+    <a href="https://blog.swayam.li/writing/subleq-computer/">Article</a>
+    <a href="https://github.com/swayam5342/subleq">Source</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>A computer with one instruction</h1>
+  <p class="lede">It can’t add, copy or compare. It can only subtract and jump, and that’s enough to print text, call functions and run games.</p>
+  <div class="actions">
+    <a class="button" href="https://swayam.li/demos/subleq">Run it in your browser</a>
+    <a href="#run">Run it on your computer</a>
+  </div>
+
+<pre class="rule"><code>memory[b] = memory[b] - memory[a]
+if memory[b] &lt;= 0, go to c</code></pre>
+  <p>That is the whole instruction set. Each instruction is three numbers, <code>a b c</code>, and the machine stops when it jumps to a negative address. The name is short for “subtract and branch if less than or equal to zero”.</p>
+
+  <h2>What it can do</h2>
+  <p>These are real pictures from the programs in the repository. The screen is 128 by 128 pixels, in 16 colours.</p>
+  <ul class="screens">
+    <li><img src="paddle.png" width="128" height="128" alt="A white paddle at the bottom and a small yellow ball above it"><b>Paddle</b><span>Keep the ball in play.</span></li>
+    <li><img src="dodge.png" width="128" height="128" alt="A red block falling towards a small green player"><b>Dodge</b><span>Avoid the blocks as they speed up.</span></li>
+    <li><img src="paint.png" width="128" height="128" alt="A square spiral drawn in many colours"><b>Paint</b><span>Draw with the arrow keys.</span></li>
+    <li><img src="rainbow.png" width="128" height="128" alt="Diagonal stripes in all 16 colours"><b>Rainbow</b><span>About 93,000 instructions a picture.</span></li>
+  </ul>
+
+  <h2>Everything else is made from it</h2>
+  <p>With a word <code>Z</code> that always holds zero, the usual instructions come back:</p>
+<pre><code>x x                 <i># x = 0</i>
+Z Z L               <i># go to L</i>
+a Z; Z b; Z Z       <i># b = b + a</i>
+b b; a Z; Z b; Z Z  <i># b = a</i></code></pre>
+  <p>There are no pointers, so a program that needs one rewrites the address inside its own next instruction. Function calls work the same way. The <a href="https://blog.swayam.li/writing/subleq-computer/">article</a> goes through each of these step by step.</p>
+
+  <h2>What’s in the repository</h2>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Folder</th><th scope="col">What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>core</code></td><td>The instruction, and nothing else</td></tr>
+      <tr><td><code>vm</code></td><td>Memory, devices, a step limit and a trace</td></tr>
+      <tr><td><code>asm</code></td><td>An assembler with labels, text and simple sums</td></tr>
+      <tr><td><code>web</code></td><td>A debugger that runs in the browser</td></tr>
+      <tr><td><code>cmd</code></td><td>The command line tool and the desktop window</td></tr>
+      <tr><td><code>examples</code></td><td>Seven programs to run, read and change</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="run">Run it on your computer</h2>
+  <p>You need Go 1.25 or newer.</p>
+<pre><code>git clone https://github.com/swayam5342/subleq
+cd subleq
+go run ./cmd/subleq run examples/hello.sqa
+go run ./cmd/subleq gui                             <i># the debugger, at http://127.0.0.1:8080</i>
+go run ./cmd/subleq-window examples/paddle.sqa      <i># a game, with the arrow keys</i></code></pre>
+  <p>On Linux and macOS the window needs a little setup first, explained in <a href="https://ebitengine.org/en/documents/install.html">Ebitengine’s install guide</a>. The other two commands need only Go.</p>
+</main>
+
+<footer class="foot">
+  <p>Made by <a href="https://swayam.li">Swayam</a> and released under the <a href="https://github.com/swayam5342/subleq/blob/main/LICENSE">MIT license</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# subleq
+
+> subleq is a one-instruction computer written in Go. Its only instruction subtracts one memory word from another and jumps if the result is zero or less. The repository has the processor, a virtual machine with port-mapped devices, a two-pass assembler, a browser debugger, a desktop window with a 128 by 128 screen, and seven example programs including two games.
+
+## Docs
+
+- [Overview](https://github.swayam.li/subleq/): what the machine does, what is in the repository and how to run it
+- [Article](https://blog.swayam.li/writing/subleq-computer/): how adding, copying, pointers and function calls are built from one instruction
+- [Demo](https://swayam.li/demos/subleq): write and run programs in the browser
+
+## Source
+
+- [GitHub repository](https://github.com/swayam5342/subleq): Go source and example programs
+
+## Optional
+
+- [README](https://github.com/swayam5342/subleq/blob/main/README.md): exact semantics, port list, assembler syntax and command line flags

@@ -115,3 +115,7 @@ Flags go before the file name.
 ```
 go test ./...
 ```
+
+## License
+
+[MIT](LICENSE)
